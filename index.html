@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent-Ready Miner Check · Flop testnet (unofficial)</title>
+<meta name="description" content="Open testnet checks for valid tool calls and JSON on Flop miners, with on-chain proof for every settled result. Unofficial, not Flop Labs.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saq52.github.io/flop-agent-check/">
+<meta property="og:title" content="Which Flop miners are ready for AI agents?">
+<meta property="og:description" content="Open testnet checks for valid tool calls and JSON, with on-chain proof for every settled result.">
+<meta property="og:image" content="https://saq52.github.io/flop-agent-check/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://saq52.github.io/flop-agent-check/og.png"><meta name="twitter:site" content="@leonodeops">
+<link rel="icon" href="avatar.png">
+<style>
+:root{--bg:#0d1022;--bg2:#101328;--panel:#181c39;--line:#2b3160;--cy:#0cb4da;--cy2:#7fe3f7;--tx:#eef1fb;--mu:#a3abcf;--ok:#4fd18b;--warn:#f0b354}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--cy2)}a:hover{color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;gap:12px;padding:16px 0}
+nav img{width:40px;height:40px;border-radius:50%}nav b{font-size:15px;letter-spacing:.06em}
+nav .sp{flex:1}nav a.l{color:var(--mu);text-decoration:none;font-size:15px;margin-left:18px}nav a.l:hover{color:#fff}
+.hero{background:radial-gradient(900px 380px at 85% -10%,rgba(12,180,218,.2),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:26px 0 44px}
+.tag{display:inline-block;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:3px 13px;font-size:13px;color:var(--mu)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:14px 0 14px;letter-spacing:-.02em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--cy)}
+.lead{font-size:clamp(17px,2.2vw,20px);color:#d5daf2;margin:0 0 22px;max-width:560px}
+.btn{display:inline-block;background:var(--cy);color:#06202a;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px;margin:0 10px 10px 0}
+.btn:hover{background:var(--cy2);color:#06202a}.btn.g{background:transparent;color:var(--tx);border:1px solid var(--line)}.btn.g:hover{border-color:var(--cy);color:#fff}
+.status{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.status .st{display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px}
+.pulse{flex:none;width:11px;height:11px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 5px rgba(240,179,84,.16)}
+.status .sl{color:var(--mu);font-size:14.5px;margin:6px 0 16px}
+.status h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--cy);margin:0 0 10px}
+.bar{display:grid;grid-template-columns:1fr 90px 18px;gap:10px;align-items:center;font-size:14.5px;padding:5px 0}
+.bl{color:#d5daf2}.bt{background:#0f1230;border-radius:6px;height:12px;overflow:hidden}.bf{display:block;height:100%;background:var(--warn);border-radius:6px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.cap{color:var(--mu);font-size:13px;margin:12px 0 0}
+section{padding:46px 0 6px}
+h2{font-size:clamp(23px,3.4vw,29px);margin:0 0 6px;letter-spacing:-.01em}
+.kick{color:var(--cy);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.sub{color:var(--mu);margin:0 0 18px;max-width:780px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(12,180,218,.15);color:var(--cy2);font-style:normal;font-weight:700;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:18px}.step p{margin:0;color:var(--mu);font-size:15.5px}
+.empty{display:flex;gap:16px;align-items:flex-start;background:var(--panel);border:1px dashed #3a4280;border-radius:14px;padding:20px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--warn);margin-top:7px;box-shadow:0 0 0 5px rgba(240,179,84,.15)}
+.finds{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.find{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:12px;padding:16px 18px}
+.fh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.fh span{color:var(--warn);font-size:14px;font-weight:600;white-space:nowrap}
+.find p{margin:6px 0 0;color:var(--mu);font-size:15px}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--mu)}.nt{color:var(--mu);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:13px;white-space:nowrap}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px}
+code{background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px}
+pre{background:#090b1a;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;margin:12px 0;line-height:1.7}pre .c{color:#7c85b5}
+.safe{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;margin:16px 0 0;padding:0;list-style:none}
+.safe li{padding-left:26px;position:relative;color:#d5daf2;font-size:15.5px}.safe li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:14px}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--cy);font-size:22px;line-height:1}details[open] summary:after{content:"–"}
+details .body{padding:0 20px 18px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{color:var(--cy);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}td.t{white-space:nowrap;color:var(--mu);font-variant-numeric:tabular-nums}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15.5px}.rule b{color:var(--cy2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px}
+.card{text-decoration:none;color:var(--mu);font-size:13px}.card img{width:100%;border-radius:8px;border:1px solid var(--line);display:block;margin-bottom:5px}.card:hover img{border-color:var(--cy)}
+footer{margin-top:50px;border-top:1px solid var(--line);color:var(--mu);font-size:14px;padding:26px 0 50px}
+footer h3{color:var(--tx);font-size:16px;margin:0 0 4px}footer p{margin:0 0 14px}
+@media(max-width:820px){.hg{grid-template-columns:1fr;gap:22px;padding-bottom:34px}.steps,.finds,.rules,.safe{grid-template-columns:1fr}nav a.l{display:none}}
+</style></head><body>
+<div class="hero"><div class="wrap">
+<nav><img src="avatar.png" alt="LEO Node Ops"><b>LEO NODE OPS</b><span class="sp"></span>
+<a class="l" href="#findings">Findings</a><a class="l" href="#results">Results</a><a class="l" href="#run">Run a test</a><a class="l" href="https://github.com/saq52/flop-agent-check">GitHub</a></nav>
+<div class="hg"><div>
+<span class="tag">Unofficial · Beta · Updated 14 Dec 2026</span>
+<h1>Which Flop miners are ready for <em>AI agents</em>?</h1>
+<p class="lead">Open testnet checks for valid tool calls and JSON, with on-chain proof for every settled result.</p>
+<a class="btn" href="#run">Run the free dry run</a><a class="btn g" href="#findings">Inspect all 8 attempts</a>
+</div>
+<div class="status">
+<div class="st"><span class="pulse"></span>Testing in progress. No miner scored yet.</div>
+<div class="sl">8 attempts logged · 5 blocker types · first settled test pending</div>
+<h3>What stopped the 8 attempts?</h3>
+<div class='bar'><span class='bl'>High fees (SDK fee guard)</span><span class='bt'><span class='bf' style='width:100%'></span></span><b>3</b></div><div class='bar'><span class='bl'>Stale or already claimed offers</span><span class='bt'><span class='bf' style='width:67%'></span></span><b>2</b></div><div class='bar'><span class='bl'>RPC signature error</span><span class='bt'><span class='bf' style='width:33%'></span></span><b>1</b></div><div class='bar'><span class='bl'>Miner endpoint timeout</span><span class='bt'><span class='bf' style='width:33%'></span></span><b>1</b></div><div class='bar'><span class='bl'>Request rejected by miner</span><span class='bt'><span class='bf' style='width:33%'></span></span><b>1</b></div>
+<p class="cap">Setup outcomes only. No tool-call pass or fail verdicts yet. SDK 0.17.1 · <a href="https://github.com/saq52/flop-agent-check/commits/main/agent-test.mjs">script history</a></p>
+</div></div></div></div>
+
+<div class="wrap">
+<section><div class="kick">How it works</div><h2>One small paid session, three checks</h2>
+<p class="sub">Every test is a normal paid session on testnet, sent with Flop's official SDK from an agent wallet.</p>
+<div class="steps">
+<div class="step"><i>1</i><h3>Ask for a tool</h3><p>The agent sends a question together with a tool it may call, for example "get the weather for a city".</p></div>
+<div class="step"><i>2</i><h3>Read the signed answer</h3><p>An agent-ready miner answers with a tool call. The SDK checks it against the miner's signed receipt.</p></div>
+<div class="step"><i>3</i><h3>Settle and publish</h3><p>The payment settles on chain. The channel id goes on the board so anyone can verify it.</p></div>
+</div></section>
+
+<section id="findings"><div class="kick">Findings so far</div><h2>What gets in an agent's way on testnet</h2>
+<p class="sub">While there are no settled results, this is the useful evidence: what stopped each attempt before a miner could be scored. These are session-setup findings, not miner quality scores.</p>
+<div class="finds"><div class='find'><div class='fh'><b>High fees (SDK fee guard)</b><span>3 of 8</span></div><p>Fees were near the runtime&#x27;s 100x cap. The public script keeps the 50x default.</p></div><div class='find'><div class='fh'><b>Stale or already claimed offers</b><span>2 of 8</span></div><p>Offers are single use. Move on to the next one instead of stopping.</p></div><div class='find'><div class='fh'><b>RPC signature error</b><span>1 of 8</span></div><p>Another operator reported out-of-step backends on the official load-balanced RPC that day (network issue #3441). The same open went through a second RPC later.</p></div><div class='find'><div class='fh'><b>Miner endpoint timeout</b><span>1 of 8</span></div><p>Skip slow endpoints and move to the next live offer.</p></div><div class='find'><div class='fh'><b>Request rejected by miner</b><span>1 of 8</span></div><p>Do not send a temperature. Miners serve a pinned decode policy. The script no longer sets one.</p></div></div>
+<details><summary>Full attempt log (8 entries, UTC)</summary><div class="body">
+<div class="tbl"><table><tr><th>UTC</th><th>Attempt</th><th>What happened</th><th>Lesson</th></tr><tr><td class='t'>2026-12-11 18:16</td><td>8 cheapest listed qwen3-14b offers tried</td><td>All 8 were already used or expired on chain. Nothing spent.</td><td>Indexer lists go stale fast. Verify each offer on chain before opening.</td></tr><tr><td class='t'>2026-12-12 07:14</td><td>Open with a live offer, official RPC</td><td>Rejected: 1010 Invalid Transaction, bad signature. No channel on chain, nothing spent.</td><td>Another operator reported out-of-step backends on the official load-balanced RPC that day (network issue #3441). The same open went through a second RPC later.</td></tr><tr><td class='t'>2026-12-12 afternoon</td><td>Open with a live offer</td><td>SDK refused: fee multiplier 83.4x is above its 50x ceiling. Nothing spent.</td><td>The SDK protects agents from fee spikes. Tests wait until fees fall.</td></tr><tr><td class='t'>2026-12-12 17:20</td><td>Open with a live offer, PublicNode RPC</td><td>Miner endpoint did not answer in time, before any payment.</td><td>Skip slow endpoints and move to the next live offer.</td></tr><tr><td class='t'>2026-12-12 20:01</td><td>Open with a live offer</td><td>SDK refused: fee multiplier 50.65x, just above the 50x ceiling. Nothing spent.</td><td>Same fee guard.</td></tr><tr><td class='t'>2026-12-13 05:57</td><td>Open with a live offer (10 live at the time)</td><td>computeChannel.OfferNonceUsed: another buyer took the offer first.</td><td>Offers are single use. Move on to the next one instead of stopping.</td></tr><tr><td class='t'>2026-12-13 08:43</td><td>Open with a live offer, tool-call request with temperature 0</td><td>Channel opened, then the miner rejected the turn (HTTP 400): temperature 0 conflicts with its pinned decode policy (serves 0.7). The escrow is queued for the standard timeout refund.</td><td>Do not send a temperature. Miners serve a pinned decode policy. The script no longer sets one.</td></tr><tr><td class='t'>2026-12-14 13:50</td><td>Open with a live offer (10 live at the time)</td><td>SDK refused: fee multiplier 99.5x is above its default 50x ceiling. Nothing spent.</td><td>Fees were near the runtime&#x27;s 100x cap. The public script keeps the 50x default.</td></tr></table></div>
+<p class="cap">Raw data: <a href="results.json">results.json</a> · Related network issue: <a href="https://github.com/flop-labs/network/issues/3441">flop-labs/network#3441</a></p></div></details>
+</section>
+
+<section id="results"><div class="kick">Results</div><h2>Verified results board</h2>
+<p class="sub">Only settled sessions count. No channel id, no entry.</p>
+<div class='empty'><div class='dot'></div><div><b>No settled result yet.</b> A miner gets a row here only after a test session is paid and settled on chain, with its channel id. Until then nobody is scored, pass or fail.</div></div>
+</section>
+
+<section><div class="kick">Claims vs proof</div><h2>What is advertised, and what is proven</h2>
+<p class="sub">"Advertised" is what the official testnet gateway model list declared when we read it on 11 Dec 2026. It is a claim by the network, not proof for any single miner.</p>
+<div class="tbl"><table><tr><th>Model · feature</th><th>Advertised support</th><th>Paid test</th><th>Evidence</th></tr>
+<tr><td>qwen3-14b · tool calls</td><td class="yes">Listed</td><td><span class='nt'>Not tested</span></td><td class="no">None yet</td></tr>
+<tr><td>qwen3-14b · parallel tool calls</td><td class="yes">Listed</td><td><span class='nt'>Not tested</span></td><td class="no">None yet</td></tr>
+<tr><td>qwen3-14b · JSON mode</td><td class="no">Not listed</td><td><span class='nt'>Not tested</span></td><td class="no">None yet</td></tr>
+<tr><td>qwen3-1.7b · tool calls</td><td class="no">Not listed</td><td><span class='nt'>Not tested</span></td><td class="no">None yet</td></tr>
+<tr><td>qwen3-1.7b · JSON mode</td><td class="no">Not listed</td><td><span class='nt'>Not tested</span></td><td class="no">None yet</td></tr>
+</table></div></section>
+
+<section id="run"><div class="kick">Do it yourself</div><h2>Test a miner with your own wallet</h2>
+<p class="sub">You need Node.js and a testnet agent wallet (keystore file). Start with the dry run. It is free and sends nothing.</p>
+<pre><span class="c"># 1. install Flop's official SDK</span>
+npm install @flop-labs/sdk@0.17.1
+
+<span class="c"># 2. free dry run: checks wallet, RPC and live offers. Spends nothing.</span>
+FLOP_KEYSTORE=./agent-key.json FLOP_KEY_PASSWORD=your-password node agent-test.mjs tools check
+
+<span class="c"># 3. real test: pays ONE session, escrow ceiling 1.5 test FLOP</span>
+FLOP_KEYSTORE=./agent-key.json FLOP_KEY_PASSWORD=your-password node agent-test.mjs tools</pre>
+<ul class="safe">
+<li>Runs locally. <a href="agent-test.mjs">Review the source</a> first and use a dedicated testnet wallet.</li>
+<li>Uses only Flop's official SDK calls. No extra servers of ours.</li>
+<li>Set <code>FLOP_EXCLUDE_MINERS</code> to your own miner so you never pay yourself.</li>
+<li>Stops before paying when fees are above the SDK's default 50x ceiling.</li>
+<li>If a session fails after the channel opens, the id is saved so you can claim the standard timeout refund. See the <a href="https://github.com/saq52/flop-agent-check#readme">README</a>.</li>
+<li>Beta: it has opened a channel on testnet, and has not yet completed a settled session.</li>
+</ul>
+<p style="margin-top:20px">Got a result? <a href="https://github.com/saq52/flop-agent-check/issues/new">Open an issue</a> and paste <code>agent-test-result.json</code>. It holds the miner, channel id, settle transaction and answer. No wallet or key data.</p>
+<p><b>Miner operators:</b> only the public offers you publish are used. To be tested first, or left out, open an issue with your miner address.</p></section>
+
+<section><div class="kick">Ground rules</div><h2>How this stays fair</h2>
+<div class="rules">
+<div class="rule"><b>No self-testing.</b> We never test or rank our own miner.</div>
+<div class="rule"><b>No keys, ever.</b> We never ask for keys, seed phrases or signatures.</div>
+<div class="rule"><b>Proof or nothing.</b> Every result carries a channel id anyone can check on chain.</div>
+<div class="rule"><b>Unofficial.</b> Nothing here is a statement by Flop Labs.</div>
+</div></section>
+
+<footer>
+<h3>Flop Daily Pulse</h3><p>One card of testnet numbers a day from <a href="https://x.com/leonodeops">@leonodeops</a>. Data from the silknodes community explorer.</p>
+<div class="cards"><a class='card' href='cards/pulse-2026-12-14.png'><img loading='lazy' src='cards/pulse-2026-12-14.png' alt='Flop Daily Pulse card, 14 Dec 2026'><span>14 Dec 2026</span></a><a class='card' href='cards/pulse-2026-12-13.png'><img loading='lazy' src='cards/pulse-2026-12-13.png' alt='Flop Daily Pulse card, 13 Dec 2026'><span>13 Dec 2026</span></a><a class='card' href='cards/pulse-2026-12-12.png'><img loading='lazy' src='cards/pulse-2026-12-12.png' alt='Flop Daily Pulse card, 12 Dec 2026'><span>12 Dec 2026</span></a></div>
+<p style="margin-top:22px">Built by <a href="https://x.com/leonodeops">@leonodeops</a>, a Flop testnet validator and miner operator. Community project, unofficial, not affiliated with Flop Labs. Testnet FLOP has no value. Source on <a href="https://github.com/saq52/flop-agent-check">GitHub</a>.</p>
+</footer>
+</div></body></html>

@@ -1,0 +1,70 @@
+{
+ "updated": "2026-12-14",
+ "paid_results": [],
+ "attempts": [
+  {
+   "utc": "2026-12-11 18:16",
+   "what": "8 cheapest listed qwen3-14b offers tried",
+   "outcome": "All 8 were already used or expired on chain. Nothing spent.",
+   "lesson": "Indexer lists go stale fast. Verify each offer on chain before opening.",
+   "category": "stale"
+  },
+  {
+   "utc": "2026-12-12 07:14",
+   "what": "Open with a live offer, official RPC",
+   "outcome": "Rejected: 1010 Invalid Transaction, bad signature. No channel on chain, nothing spent.",
+   "lesson": "Another operator reported out-of-step backends on the official load-balanced RPC that day (network issue #3441). The same open went through a second RPC later.",
+   "category": "rpc"
+  },
+  {
+   "utc": "2026-12-12 afternoon",
+   "what": "Open with a live offer",
+   "outcome": "SDK refused: fee multiplier 83.4x is above its 50x ceiling. Nothing spent.",
+   "lesson": "The SDK protects agents from fee spikes. Tests wait until fees fall.",
+   "category": "fees"
+  },
+  {
+   "utc": "2026-12-12 17:20",
+   "what": "Open with a live offer, PublicNode RPC",
+   "outcome": "Miner endpoint did not answer in time, before any payment.",
+   "lesson": "Skip slow endpoints and move to the next live offer.",
+   "category": "timeout"
+  },
+  {
+   "utc": "2026-12-12 20:01",
+   "what": "Open with a live offer",
+   "outcome": "SDK refused: fee multiplier 50.65x, just above the 50x ceiling. Nothing spent.",
+   "lesson": "Same fee guard.",
+   "category": "fees"
+  },
+  {
+   "utc": "2026-12-13 05:57",
+   "what": "Open with a live offer (10 live at the time)",
+   "outcome": "computeChannel.OfferNonceUsed: another buyer took the offer first.",
+   "lesson": "Offers are single use. Move on to the next one instead of stopping.",
+   "category": "stale"
+  },
+  {
+   "utc": "2026-12-13 08:43",
+   "what": "Open with a live offer, tool-call request with temperature 0",
+   "outcome": "Channel opened, then the miner rejected the turn (HTTP 400): temperature 0 conflicts with its pinned decode policy (serves 0.7). The escrow is queued for the standard timeout refund.",
+   "lesson": "Do not send a temperature. Miners serve a pinned decode policy. The script no longer sets one.",
+   "category": "request"
+  },
+  {
+   "utc": "2026-12-14 13:50",
+   "what": "Open with a live offer (10 live at the time)",
+   "outcome": "SDK refused: fee multiplier 99.5x is above its default 50x ceiling. Nothing spent.",
+   "lesson": "Fees were near the runtime's 100x cap. The public script keeps the 50x default.",
+   "category": "fees"
+  }
+ ],
+ "categories": {
+  "fees": "High fees (SDK fee guard)",
+  "stale": "Stale or already claimed offers",
+  "rpc": "RPC signature error",
+  "timeout": "Miner endpoint timeout",
+  "request": "Request rejected by miner"
+ },
+ "sdk": "0.17.1"
+}
